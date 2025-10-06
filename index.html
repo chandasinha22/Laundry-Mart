@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Laundry Mart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0;
+            background-color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .intro {
+            margin-bottom: 30px;
+            text-align: justify;
+            color: #333;
+        }
+
+        .laundry-image {
+            width: 120px;
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin: 30px 0 15px 0;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        .services-list {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .services-list li {
+            margin: 8px 0;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            max-width: 400px;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border: 1px solid #333;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+
+        .booking-form {
+            margin: 30px 0;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #333;
+            font-family: inherit;
+        }
+
+        button {
+            background-color: #333;
+            color: white;
+            padding: 10px 30px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        .contact {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .contact a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Laundry Mart</h1>
+        
+        <p class="intro">
+            Welcome to Laundry Mart, your one-stop solution for all your laundry needs. Our dedicated team ensures top-notch service, providing a hassle-free and efficient laundry experience. With a focus on quality and customer satisfaction, we take care of your garments as if they were our own.
+        </p>
+
+        <img src="image/laundry.png" alt="Laundry Services" class="laundry-image">
+
+        <h2>Our Services</h2>
+        <ul class="services-list">
+            <li>Washing and Drying</li>
+            <li>Ironing and Folding</li>
+            <li>Stain Removal</li>
+            <li>Shoe Removal</li>
+            <li>Express Services</li>
+            <li>Pickup and Drop-Off</li>
+            <li>And more...</li>
+        </ul>
+
+        <h2>Price List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Washing and Drying</td>
+                    <td>$5.00</td>
+                </tr>
+                <tr>
+                    <td>Ironing and Folding</td>
+                    <td>$4.00</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Book Now</h2>
+        <form class="booking-form" id="bookingForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+
+        <p class="contact">Contact us at: <a href="mailto:info@laundrymartcom">info@laundrymartcom</a></p>
+    </div>
+
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            alert(`Thank you for your booking, ${name}!\n\nWe'll contact you at ${email} or ${phone} to confirm your service.`);
+            
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>
